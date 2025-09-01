@@ -67,14 +67,9 @@ class HistogramOperations:
                     for j in range(pad_n_start, width - pad_n_end):
                         window = image_data[i - pad_m_start : i + pad_m_end + 1, j - pad_n_start : j + pad_n_end + 1, c]
                         
-                        # --- SOLUTION: ADD THIS CHECK ---
-                        # If the window is uniform, there's nothing to equalize.
                         if np.min(window) == np.max(window):
-                            # The pixel's value remains unchanged.
-                            # equalized_image[i, j, c] is already correct from np.copy()
-                            continue # Skip to the next pixel
+                            continue
 
-                        # --- REST OF YOUR CODE IS FINE ---
                         hist = self.histogram(window.flatten())
                         cdf = self.cumsum(hist)
                         cdf_normalized = cdf.astype(np.float64)
